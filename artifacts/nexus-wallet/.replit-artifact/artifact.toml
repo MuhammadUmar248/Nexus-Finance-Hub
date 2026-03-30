@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/"
+title = "NEXUS Digital Wallet"
+version = "1.0.0"
+id = "artifacts/nexus-wallet"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+name = "expo"
+paths = [ "/" ]
+localPort = 23465
+
+[services.development]
+run = "pnpm --filter @workspace/nexus-wallet run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/nexus-wallet", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/nexus-wallet", "run", "serve" ]
+
+[services.env]
+PORT = "23465"
+BASE_PATH = "/"
